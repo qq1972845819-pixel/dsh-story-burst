@@ -1,0 +1,46 @@
+# 配置参考。合并至宿主的插件配置，并按宿主的加载规则填写模块路径。
+# 加载后由宿主调用下列服务。单独加载这份配置不会接通事件或计时器。
+plugins:
+  - id: dsh-story-burst
+    path: ./index.js
+    config:
+      # 总开关：是否启用主动续接引擎
+      enabled: true
+      # 运行模式：'chat'（日常陪伴/话题与故事续接）| 'work'（工作台/未完成任务自动续接）| 'auto'（按工作区自动识别）
+      mode: "auto"
+
+      # 免打扰与每日配额开关
+      quietHoursSwitch: true
+      quietHours: [2, 8]          # 凌晨 02:00 - 08:00 免打扰
+      respectGoodnightSwitch: true # 识别「晚安」自动静默至次日
+      dailyCapSwitch: true
+      dailyCap: 12                # 每日主动触发上限
+      maxIgnoredStreak: 2         # 连续未回复多少次后暂停主动触发（防刷屏开关）
+
+      # 【聊天模式 Chat Mode】开关与时间参数
+      chatMode:
+        enabled: true
+        # 1) 刚才的话未聊完自动续接开关
+        unfinishedTalkContinuationSwitch: true
+        unfinishedTalkWindowMinutes: 25
+        # 2) 短间隔多拍故事连发开关（像活跃模式一样分 2~3 拍连续讲完一件事的整个过程）
+        storyBurstSwitch: true
+        burstGapMinutes: [2, 5]   # 每拍之间的短间隔（分钟）
+        burstTtlMinutes: 18       # 连发窗口最大有效期（分钟）
+        maxBeats: 2               # 首拍之后最多连续追发几拍（2 = 共 3 拍：起拍引子 -> 过程展开 -> 收尾抛钩）
+        interruptOnUserReply: true # 用户在任意一拍中间回复时，立即熔断单向连发切回正常对话
+        # 3) 平时单次主动找话题间隔（分钟）
+        idleArbitrateGapWorkMinutes: [45, 75]
+        idleArbitrateGapHomeMinutes: [34, 56]
+        enableKinds: ["daystory", "discovery", "ongoing"]
+
+      # 【工作模式 Work Mode】开关与时间参数
+      workMode:
+        enabled: true
+        # 未完成任务/Checklist 自动续接开关
+        autoContinueTasksSwitch: true
+        stepGapSeconds: [20, 60]  # 每个工作子步骤之间的自动续接间隔（秒）
+        maxAutoSteps: 6           # 单次无人值守最多连续推进多少个子步骤后暂停汇报
+        checkpointFile: "work-checkpoints.json"
+        resumeOnUserReply: false   # 宿主显式调用 resumeWorkTask()，可选兼容任意回复续接
+        pauseOnErrorSwitch: true  # 遇到报错或需要人工确认时立即暂停续接并通知用户

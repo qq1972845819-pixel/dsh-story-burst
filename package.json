@@ -1,0 +1,34 @@
+{
+  "name": "dsh-story-burst",
+  "version": "0.2.1",
+  "description": "Event-driven chat continuation and work checkpoints for DSH hosts.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "scripts": {
+    "test": "node --test test.js",
+    "demo": "node examples/host.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "proactive",
+    "context-continuation",
+    "work-mode",
+    "chat-mode",
+    "story-burst"
+  ],
+  "author": "XDEC / OpenGram Lab",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "examples/host.mjs"
+  ]
+}
